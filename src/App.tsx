@@ -8,6 +8,7 @@ import { ProtectedRoute } from "@/components/ProtectedRoute";
 import AppLayout from "@/components/AppLayout";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import Users from "./pages/Users";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -82,7 +83,7 @@ const App = () => (
                 path="/users"
                 element={
                   <ProtectedRoute roles={["admin"]}>
-                    <Placeholder title="Utilisateurs" description="Gestion des comptes et attribution des rôles." />
+                    <Users />
                   </ProtectedRoute>
                 }
               />
