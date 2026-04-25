@@ -9,6 +9,8 @@ import AppLayout from "@/components/AppLayout";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import Users from "./pages/Users";
+import Products from "./pages/Products";
+import Tables from "./pages/Tables";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -51,7 +53,15 @@ const App = () => (
                 path="/products"
                 element={
                   <ProtectedRoute roles={["admin"]}>
-                    <Placeholder title="Produits & menu" description="Catégories, produits, prix et disponibilité." />
+                    <Products />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/tables"
+                element={
+                  <ProtectedRoute roles={["admin"]}>
+                    <Tables />
                   </ProtectedRoute>
                 }
               />
