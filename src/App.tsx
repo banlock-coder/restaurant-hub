@@ -3,8 +3,13 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { AuthProvider } from "@/hooks/useAuth";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
+import AppLayout from "@/components/AppLayout";
+import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
+import Placeholder from "./pages/Placeholder";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
@@ -14,11 +19,77 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AuthProvider>
+          <Routes>
+            <Route path="/auth" element={<Auth />} />
+            <Route
+              element={
+                <ProtectedRoute>
+                  <AppLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/" element={<Dashboard />} />
+              <Route
+                path="/orders"
+                element={
+                  <ProtectedRoute roles={["admin", "serveur"]}>
+                    <Placeholder title="Commandes" description="Liste, suivi et historique des commandes du restaurant." />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/sale"
+                element={
+                  <ProtectedRoute roles={["admin", "serveur"]}>
+                    <Placeholder title="Nouvelle vente" description="Prise de commande, sélection de table, panier et validation." />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/products"
+                element={
+                  <ProtectedRoute roles={["admin"]}>
+                    <Placeholder title="Produits & menu" description="Catégories, produits, prix et disponibilité." />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/stock"
+                element={
+                  <ProtectedRoute roles={["admin"]}>
+                    <Placeholder title="Stock" description="Ingrédients, matériel, entrées/sorties et alertes de seuil." />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/cash"
+                element={
+                  <ProtectedRoute roles={["admin", "caissier"]}>
+                    <Placeholder title="Caisse" description="Ouverture, paiements, dépenses, fermeture de caisse." />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/reports"
+                element={
+                  <ProtectedRoute roles={["admin", "caissier"]}>
+                    <Placeholder title="Rapports" description="Bilan journalier, mensuel, historique et exports Excel." />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/users"
+                element={
+                  <ProtectedRoute roles={["admin"]}>
+                    <Placeholder title="Utilisateurs" description="Gestion des comptes et attribution des rôles." />
+                  </ProtectedRoute>
+                }
+              />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
