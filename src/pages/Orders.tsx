@@ -21,7 +21,7 @@ import { toast } from "sonner";
 import { Link } from "react-router-dom";
 import { Plus, Eye, Clock, CheckCircle2, XCircle, CreditCard } from "lucide-react";
 
-type OrderStatus = "en_cours" | "servie" | "payee" | "annulee";
+type OrderStatus = "en_cours" | "validee" | "payee" | "annulee";
 
 interface OrderRow {
   id: string;
@@ -47,7 +47,7 @@ const fmtDate = (s: string) =>
 
 const statusMeta: Record<OrderStatus, { label: string; className: string; icon: typeof Clock }> = {
   en_cours: { label: "En cours", className: "bg-accent/15 text-accent border-accent/30", icon: Clock },
-  servie: { label: "Servie", className: "bg-primary/10 text-primary border-primary/30", icon: CheckCircle2 },
+  servie: { label: "Validée", className: "bg-primary/10 text-primary border-primary/30", icon: CheckCircle2 },
   payee: { label: "Payée", className: "bg-success/15 text-success border-success/30", icon: CreditCard },
   annulee: { label: "Annulée", className: "bg-destructive/10 text-destructive border-destructive/30", icon: XCircle },
 };
@@ -137,7 +137,7 @@ export default function Orders() {
             <SelectContent>
               <SelectItem value="all">Toutes</SelectItem>
               <SelectItem value="en_cours">En cours</SelectItem>
-              <SelectItem value="servie">Servies</SelectItem>
+              <SelectItem value="validee">Validées</SelectItem>
               <SelectItem value="payee">Payées</SelectItem>
               <SelectItem value="annulee">Annulées</SelectItem>
             </SelectContent>
@@ -224,15 +224,15 @@ export default function Orders() {
               <div className="flex flex-wrap gap-2">
                 {detailOrder.status === "en_cours" && (
                   <>
-                    <Button size="sm" variant="outline" onClick={() => updateStatus(detailOrder, "servie")}>
-                      Marquer servie
+                    <Button size="sm" variant="outline" onClick={() => updateStatus(detailOrder, "validee")}>
+                      Marquer validée
                     </Button>
                     <Button size="sm" variant="outline" className="text-destructive" onClick={() => updateStatus(detailOrder, "annulee")}>
                       Annuler
                     </Button>
                   </>
                 )}
-                {detailOrder.status === "servie" && (
+                {detailOrder.status === "validee" && (
                   <Button size="sm" variant="hero" onClick={() => updateStatus(detailOrder, "payee")}>
                     <CreditCard className="w-3.5 h-3.5" /> Marquer payée
                   </Button>
