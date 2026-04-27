@@ -80,7 +80,7 @@ const App = () => (
                 path="/cash"
                 element={
                   <ProtectedRoute roles={["admin", "caissier"]}>
-                    <Placeholder title="Caisse" description="Ouverture, paiements, dépenses, fermeture de caisse." />
+                    <Cash />
                   </ProtectedRoute>
                 }
               />
