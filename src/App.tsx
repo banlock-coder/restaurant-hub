@@ -11,6 +11,8 @@ import Dashboard from "./pages/Dashboard";
 import Users from "./pages/Users";
 import Products from "./pages/Products";
 import Tables from "./pages/Tables";
+import NewSale from "./pages/NewSale";
+import Orders from "./pages/Orders";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -36,8 +38,8 @@ const App = () => (
               <Route
                 path="/orders"
                 element={
-                  <ProtectedRoute roles={["admin", "serveur"]}>
-                    <Placeholder title="Commandes" description="Liste, suivi et historique des commandes du restaurant." />
+                  <ProtectedRoute roles={["admin", "serveur", "caissier"]}>
+                    <Orders />
                   </ProtectedRoute>
                 }
               />
@@ -45,7 +47,7 @@ const App = () => (
                 path="/sale"
                 element={
                   <ProtectedRoute roles={["admin", "serveur"]}>
-                    <Placeholder title="Nouvelle vente" description="Prise de commande, sélection de table, panier et validation." />
+                    <NewSale />
                   </ProtectedRoute>
                 }
               />
