@@ -172,8 +172,9 @@ export default function Stock() {
 
   const doDelete = async () => {
     if (!confirmDel) return;
-    const table = confirmDel.type === "ingredient" ? "ingredients" : "equipment";
-    const { error } = await supabase.from(table).delete().eq("id", confirmDel.item.id);
+    const { error } = confirmDel.type === "ingredient"
+      ? await supabase.from("ingredients").delete().eq("id", confirmDel.item.id)
+      : await supabase.from("equipment").delete().eq("id", confirmDel.item.id);
     if (error) toast.error(error.message);
     else toast.success("Supprimé");
     setConfirmDel(null);
@@ -206,14 +207,16 @@ export default function Stock() {
     if (me) return toast.error(me.message);
 
     // 2. Update stock quantity
-    const table = isIngredient ? "ingredients" : "equipment";
     const list = isIngredient ? ingredients : equipment;
     const item = list.find((x) => x.id === movForm.item_id);
     if (item) {
       const delta = movForm.movement_type === "entree" ? qty : -qty;
       const newQty = Math.max(0, Number(item.quantity) + delta);
-      const updateValue = isIngredient ? newQty : Math.round(newQty);
-      await supabase.from(table).update({ quantity: updateValue }).eq("id", item.id);
+      if (isIngredient) {
+        await supabase.from("ingredients").update({ quantity: newQty }).eq("id", item.id);
+      } else {
+        await supabase.from("equipment").update({ quantity: Math.round(newQty) }).eq("id", item.id);
+      }
     }
     toast.success("Mouvement enregistré");
     setMovOpen(false);
