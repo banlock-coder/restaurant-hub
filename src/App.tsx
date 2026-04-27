@@ -73,7 +73,7 @@ const App = () => (
                 path="/stock"
                 element={
                   <ProtectedRoute roles={["admin"]}>
-                    <Placeholder title="Stock" description="Ingrédients, matériel, entrées/sorties et alertes de seuil." />
+                    <Stock />
                   </ProtectedRoute>
                 }
               />
