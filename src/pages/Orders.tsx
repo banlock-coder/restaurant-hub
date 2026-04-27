@@ -47,7 +47,7 @@ const fmtDate = (s: string) =>
 
 const statusMeta: Record<OrderStatus, { label: string; className: string; icon: typeof Clock }> = {
   en_cours: { label: "En cours", className: "bg-accent/15 text-accent border-accent/30", icon: Clock },
-  servie: { label: "Validée", className: "bg-primary/10 text-primary border-primary/30", icon: CheckCircle2 },
+  validee: { label: "Validée", className: "bg-primary/10 text-primary border-primary/30", icon: CheckCircle2 },
   payee: { label: "Payée", className: "bg-success/15 text-success border-success/30", icon: CreditCard },
   annulee: { label: "Annulée", className: "bg-destructive/10 text-destructive border-destructive/30", icon: XCircle },
 };
