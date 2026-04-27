@@ -148,12 +148,11 @@ export default function Stock() {
     if (!itemForm.name.trim()) return toast.error("Nom requis");
     const quantity = parseFloat(itemForm.quantity) || 0;
     const alert_threshold = parseFloat(itemForm.alert_threshold) || 0;
-    const table = itemType === "ingredient" ? "ingredients" : "equipment";
     if (itemType === "ingredient") {
       const payload = { name: itemForm.name.trim(), unit: itemForm.unit || "unité", quantity, alert_threshold };
       const { error } = editingItem
-        ? await supabase.from(table).update(payload).eq("id", editingItem.id)
-        : await supabase.from(table).insert(payload);
+        ? await supabase.from("ingredients").update(payload).eq("id", editingItem.id)
+        : await supabase.from("ingredients").insert(payload);
       if (error) return toast.error(error.message);
     } else {
       const payload = {
@@ -162,8 +161,8 @@ export default function Stock() {
         alert_threshold: Math.round(alert_threshold),
       };
       const { error } = editingItem
-        ? await supabase.from(table).update(payload).eq("id", editingItem.id)
-        : await supabase.from(table).insert(payload);
+        ? await supabase.from("equipment").update(payload).eq("id", editingItem.id)
+        : await supabase.from("equipment").insert(payload);
       if (error) return toast.error(error.message);
     }
     toast.success(editingItem ? "Modifié" : "Créé");
