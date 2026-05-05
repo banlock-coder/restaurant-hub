@@ -15,6 +15,7 @@ import NewSale from "./pages/NewSale";
 import Cash from "./pages/Cash";
 import Stock from "./pages/Stock";
 import Orders from "./pages/Orders";
+import Reports from "./pages/Reports";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -89,7 +90,7 @@ const App = () => (
                 path="/reports"
                 element={
                   <ProtectedRoute roles={["admin", "caissier"]}>
-                    <Placeholder title="Rapports" description="Bilan journalier, mensuel, historique et exports Excel." />
+                    <Reports />
                   </ProtectedRoute>
                 }
               />
