@@ -90,7 +90,7 @@ const App = () => (
                 path="/reports"
                 element={
                   <ProtectedRoute roles={["admin", "caissier"]}>
-                    <Placeholder title="Rapports" description="Bilan journalier, mensuel, historique et exports Excel." />
+                    <Reports />
                   </ProtectedRoute>
                 }
               />
