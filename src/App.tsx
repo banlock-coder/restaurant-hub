@@ -15,6 +15,7 @@ import NewSale from "./pages/NewSale";
 import Cash from "./pages/Cash";
 import Stock from "./pages/Stock";
 import Orders from "./pages/Orders";
+import Reports from "./pages/Reports";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
