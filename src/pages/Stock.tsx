@@ -43,6 +43,7 @@ import {
   Package,
   Wrench,
   History,
+  Search,
 } from "lucide-react";
 
 type ItemType = "ingredient" | "equipment";
@@ -82,6 +83,7 @@ export default function Stock() {
   const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [movements, setMovements] = useState<Movement[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
 
   // Item dialog
   const [itemOpen, setItemOpen] = useState(false);
@@ -225,6 +227,27 @@ export default function Stock() {
 
   const isLow = (q: number, t: number) => Number(q) <= Number(t);
 
+  const q = search.trim().toLowerCase();
+  const filteredIngredients = q
+    ? ingredients.filter((i) => i.name.toLowerCase().includes(q) || i.unit.toLowerCase().includes(q))
+    : ingredients;
+  const filteredEquipment = q
+    ? equipment.filter((e) => e.name.toLowerCase().includes(q))
+    : equipment;
+  const filteredMovements = q
+    ? movements.filter((m) => {
+        const item = m.ingredient_id
+          ? ingredients.find((x) => x.id === m.ingredient_id)
+          : equipment.find((x) => x.id === m.equipment_id);
+        return (
+          (item?.name ?? "").toLowerCase().includes(q) ||
+          (m.note ?? "").toLowerCase().includes(q) ||
+          m.movement_type.includes(q) ||
+          m.item_type.includes(q)
+        );
+      })
+    : movements;
+
   return (
     <div className="min-h-full bg-gradient-subtle">
       <header className="bg-gradient-hero text-primary-foreground px-8 py-10 shadow-elegant">
@@ -257,6 +280,16 @@ export default function Stock() {
           </Card>
         </div>
 
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            placeholder="Rechercher un article, une note..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+
         <Tabs defaultValue="ingredients" className="space-y-4">
           <TabsList>
             <TabsTrigger value="ingredients"><Package className="w-3.5 h-3.5 mr-1" />Ingrédients</TabsTrigger>
@@ -274,11 +307,11 @@ export default function Stock() {
               </div>
               {loading ? (
                 <p className="text-center text-muted-foreground py-8">Chargement...</p>
-              ) : ingredients.length === 0 ? (
+              ) : filteredIngredients.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun ingrédient.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {ingredients.map((i) => {
+                  {filteredIngredients.map((i) => {
                     const low = isLow(i.quantity, i.alert_threshold);
                     return (
                       <Card key={i.id} className={`p-4 ${low ? "border-destructive/40" : ""}`}>
@@ -326,11 +359,11 @@ export default function Stock() {
                   <Plus className="w-3.5 h-3.5" /> Nouvel équipement
                 </Button>
               </div>
-              {equipment.length === 0 ? (
+              {filteredEquipment.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun équipement.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {equipment.map((eq) => {
+                  {filteredEquipment.map((eq) => {
                     const low = isLow(eq.quantity, eq.alert_threshold);
                     return (
                       <Card key={eq.id} className={`p-4 ${low ? "border-destructive/40" : ""}`}>
@@ -376,11 +409,11 @@ export default function Stock() {
                   <Plus className="w-3.5 h-3.5" /> Nouveau mouvement
                 </Button>
               </div>
-              {movements.length === 0 ? (
+              {filteredMovements.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun mouvement.</p>
               ) : (
                 <div className="divide-y">
-                  {movements.map((m) => {
+                  {filteredMovements.map((m) => {
                     const item = m.ingredient_id
                       ? ingredients.find((x) => x.id === m.ingredient_id)
                       : equipment.find((x) => x.id === m.equipment_id);

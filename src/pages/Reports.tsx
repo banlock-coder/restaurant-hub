@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
-import { BarChart3, Download, TrendingUp, TrendingDown, Wallet, Receipt } from "lucide-react";
+import { BarChart3, Download, TrendingUp, TrendingDown, Wallet, Receipt, Search } from "lucide-react";
 import * as XLSX from "xlsx";
 
 type Payment = { id: string; amount: number; method: string; created_at: string; order_id: string };
@@ -38,6 +38,7 @@ export default function Reports() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
 
   const load = async () => {
     setLoading(true);
@@ -74,6 +75,23 @@ export default function Reports() {
     }, {});
     return { recettes, depenses, solde: recettes - depenses, byMethod, count: orders.length };
   }, [payments, expenses, orders]);
+
+  const q = search.trim().toLowerCase();
+  const filteredOrders = q
+    ? orders.filter((o) =>
+        String(o.restaurant_tables?.number ?? "").includes(q) ||
+        o.status.toLowerCase().includes(q) ||
+        String(o.total).includes(q) ||
+        (o.notes ?? "").toLowerCase().includes(q) ||
+        o.id.slice(0, 8).toLowerCase().includes(q),
+      )
+    : orders;
+  const filteredPayments = q
+    ? payments.filter((p) => p.method.toLowerCase().includes(q) || String(p.amount).includes(q))
+    : payments;
+  const filteredExpenses = q
+    ? expenses.filter((e) => e.label.toLowerCase().includes(q) || String(e.amount).includes(q))
+    : expenses;
 
   const setQuickRange = (mode: "today" | "month" | "7d") => {
     if (mode === "today") {
@@ -235,11 +253,21 @@ export default function Reports() {
           </Card>
         )}
 
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            placeholder="Rechercher (table, mode, montant, statut, libellé)..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+
         <Tabs defaultValue="orders" className="space-y-4">
           <TabsList>
-            <TabsTrigger value="orders">Commandes ({orders.length})</TabsTrigger>
-            <TabsTrigger value="payments">Paiements ({payments.length})</TabsTrigger>
-            <TabsTrigger value="expenses">Dépenses ({expenses.length})</TabsTrigger>
+            <TabsTrigger value="orders">Commandes ({filteredOrders.length})</TabsTrigger>
+            <TabsTrigger value="payments">Paiements ({filteredPayments.length})</TabsTrigger>
+            <TabsTrigger value="expenses">Dépenses ({filteredExpenses.length})</TabsTrigger>
           </TabsList>
 
           <TabsContent value="orders">
@@ -255,7 +283,7 @@ export default function Reports() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {orders.map((o) => (
+                    {filteredOrders.map((o) => (
                       <TableRow key={o.id}>
                         <TableCell>{new Date(o.created_at).toLocaleString("fr-FR")}</TableCell>
                         <TableCell>{o.restaurant_tables?.number ?? "—"}</TableCell>
@@ -263,7 +291,7 @@ export default function Reports() {
                         <TableCell className="text-right font-medium">{fmt(Number(o.total))}</TableCell>
                       </TableRow>
                     ))}
-                    {orders.length === 0 && (
+                    {filteredOrders.length === 0 && (
                       <TableRow><TableCell colSpan={4} className="text-center text-muted-foreground py-8">Aucune commande</TableCell></TableRow>
                     )}
                   </TableBody>
@@ -284,14 +312,14 @@ export default function Reports() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {payments.map((p) => (
+                    {filteredPayments.map((p) => (
                       <TableRow key={p.id}>
                         <TableCell>{new Date(p.created_at).toLocaleString("fr-FR")}</TableCell>
                         <TableCell><Badge variant="outline">{p.method}</Badge></TableCell>
                         <TableCell className="text-right font-medium text-primary">{fmt(Number(p.amount))}</TableCell>
                       </TableRow>
                     ))}
-                    {payments.length === 0 && (
+                    {filteredPayments.length === 0 && (
                       <TableRow><TableCell colSpan={3} className="text-center text-muted-foreground py-8">Aucun paiement</TableCell></TableRow>
                     )}
                   </TableBody>
@@ -312,14 +340,14 @@ export default function Reports() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {expenses.map((e) => (
+                    {filteredExpenses.map((e) => (
                       <TableRow key={e.id}>
                         <TableCell>{new Date(e.created_at).toLocaleString("fr-FR")}</TableCell>
                         <TableCell>{e.label}</TableCell>
                         <TableCell className="text-right font-medium text-destructive">{fmt(Number(e.amount))}</TableCell>
                       </TableRow>
                     ))}
-                    {expenses.length === 0 && (
+                    {filteredExpenses.length === 0 && (
                       <TableRow><TableCell colSpan={3} className="text-center text-muted-foreground py-8">Aucune dépense</TableCell></TableRow>
                     )}
                   </TableBody>
