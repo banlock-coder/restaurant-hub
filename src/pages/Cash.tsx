@@ -327,22 +327,32 @@ export default function Cash() {
           </Card>
         </div>
 
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            placeholder="Rechercher (table, montant, libellé, mode)..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+
         <Tabs defaultValue="pending" className="space-y-4">
           <TabsList>
-            <TabsTrigger value="pending">À encaisser ({pending.length})</TabsTrigger>
-            <TabsTrigger value="payments">Paiements ({payments.length})</TabsTrigger>
-            <TabsTrigger value="expenses">Dépenses ({expenses.length})</TabsTrigger>
+            <TabsTrigger value="pending">À encaisser ({filteredPending.length})</TabsTrigger>
+            <TabsTrigger value="payments">Paiements ({filteredPayments.length})</TabsTrigger>
+            <TabsTrigger value="expenses">Dépenses ({filteredExpenses.length})</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pending">
             <Card className="p-5 shadow-card">
-              {pending.length === 0 ? (
+              {filteredPending.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">
                   Aucune commande en attente d'encaissement.
                 </p>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                  {pending.map((o) => (
+                  {filteredPending.map((o) => (
                     <Card key={o.id} className="p-4 border-accent/30 hover:shadow-elegant transition-smooth">
                       <div className="flex items-start justify-between mb-2">
                         <div>
@@ -368,11 +378,11 @@ export default function Cash() {
 
           <TabsContent value="payments">
             <Card className="p-5 shadow-card">
-              {payments.length === 0 ? (
+              {filteredPayments.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun paiement enregistré.</p>
               ) : (
                 <div className="divide-y">
-                  {payments.map((p) => {
+                  {filteredPayments.map((p) => {
                     const M = methodMeta[p.method].icon;
                     return (
                       <div key={p.id} className="flex items-center justify-between py-3">
@@ -402,11 +412,11 @@ export default function Cash() {
                   <Plus className="w-3.5 h-3.5" /> Nouvelle dépense
                 </Button>
               </div>
-              {expenses.length === 0 ? (
+              {filteredExpenses.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucune dépense enregistrée.</p>
               ) : (
                 <div className="divide-y">
-                  {expenses.map((e) => (
+                  {filteredExpenses.map((e) => (
                     <div key={e.id} className="flex items-center justify-between py-3">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-full bg-destructive/10 text-destructive flex items-center justify-center">
