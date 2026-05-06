@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
-import { BarChart3, Download, TrendingUp, TrendingDown, Wallet, Receipt } from "lucide-react";
+import { BarChart3, Download, TrendingUp, TrendingDown, Wallet, Receipt, Search } from "lucide-react";
 import * as XLSX from "xlsx";
 
 type Payment = { id: string; amount: number; method: string; created_at: string; order_id: string };
@@ -38,6 +38,7 @@ export default function Reports() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
 
   const load = async () => {
     setLoading(true);
@@ -74,6 +75,23 @@ export default function Reports() {
     }, {});
     return { recettes, depenses, solde: recettes - depenses, byMethod, count: orders.length };
   }, [payments, expenses, orders]);
+
+  const q = search.trim().toLowerCase();
+  const filteredOrders = q
+    ? orders.filter((o) =>
+        String(o.restaurant_tables?.number ?? "").includes(q) ||
+        o.status.toLowerCase().includes(q) ||
+        String(o.total).includes(q) ||
+        (o.notes ?? "").toLowerCase().includes(q) ||
+        o.id.slice(0, 8).toLowerCase().includes(q),
+      )
+    : orders;
+  const filteredPayments = q
+    ? payments.filter((p) => p.method.toLowerCase().includes(q) || String(p.amount).includes(q))
+    : payments;
+  const filteredExpenses = q
+    ? expenses.filter((e) => e.label.toLowerCase().includes(q) || String(e.amount).includes(q))
+    : expenses;
 
   const setQuickRange = (mode: "today" | "month" | "7d") => {
     if (mode === "today") {
