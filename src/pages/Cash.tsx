@@ -33,6 +33,7 @@ import {
   Banknote,
   Smartphone,
   Plus,
+  Search,
 } from "lucide-react";
 
 type SessionStatus = "ouverte" | "fermee";
@@ -104,6 +105,7 @@ export default function Cash() {
   const [expDialog, setExpDialog] = useState(false);
   const [expLabel, setExpLabel] = useState("");
   const [expAmount, setExpAmount] = useState("");
+  const [search, setSearch] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
