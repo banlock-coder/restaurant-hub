@@ -286,6 +286,24 @@ export default function Cash() {
 
   const balance = totalPayments - totalExpenses;
 
+  const q = search.trim().toLowerCase();
+  const filteredPending = q
+    ? pending.filter((o) => {
+        const t = o.table_id ? String(tables[o.table_id] ?? "") : "";
+        return t.includes(q) || String(o.total).includes(q) || o.id.slice(0, 8).toLowerCase().includes(q);
+      })
+    : pending;
+  const filteredPayments = q
+    ? payments.filter((p) =>
+        methodMeta[p.method].label.toLowerCase().includes(q) ||
+        p.method.includes(q) ||
+        String(p.amount).includes(q),
+      )
+    : payments;
+  const filteredExpenses = q
+    ? expenses.filter((e) => e.label.toLowerCase().includes(q) || String(e.amount).includes(q))
+    : expenses;
+
   return (
     <div className="min-h-full bg-gradient-subtle">
       <header className="bg-gradient-hero text-primary-foreground px-8 py-10 shadow-elegant">
