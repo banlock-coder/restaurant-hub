@@ -43,6 +43,7 @@ import {
   Package,
   Wrench,
   History,
+  Search,
 } from "lucide-react";
 
 type ItemType = "ingredient" | "equipment";
@@ -82,6 +83,7 @@ export default function Stock() {
   const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [movements, setMovements] = useState<Movement[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
 
   // Item dialog
   const [itemOpen, setItemOpen] = useState(false);
@@ -225,6 +227,27 @@ export default function Stock() {
 
   const isLow = (q: number, t: number) => Number(q) <= Number(t);
 
+  const q = search.trim().toLowerCase();
+  const filteredIngredients = q
+    ? ingredients.filter((i) => i.name.toLowerCase().includes(q) || i.unit.toLowerCase().includes(q))
+    : ingredients;
+  const filteredEquipment = q
+    ? equipment.filter((e) => e.name.toLowerCase().includes(q))
+    : equipment;
+  const filteredMovements = q
+    ? movements.filter((m) => {
+        const item = m.ingredient_id
+          ? ingredients.find((x) => x.id === m.ingredient_id)
+          : equipment.find((x) => x.id === m.equipment_id);
+        return (
+          (item?.name ?? "").toLowerCase().includes(q) ||
+          (m.note ?? "").toLowerCase().includes(q) ||
+          m.movement_type.includes(q) ||
+          m.item_type.includes(q)
+        );
+      })
+    : movements;
+
   return (
     <div className="min-h-full bg-gradient-subtle">
       <header className="bg-gradient-hero text-primary-foreground px-8 py-10 shadow-elegant">
@@ -255,6 +278,16 @@ export default function Stock() {
             </div>
             <div className="font-display text-3xl text-destructive mt-1">{alertsCount}</div>
           </Card>
+        </div>
+
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <Input
+            placeholder="Rechercher un article, une note..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-9"
+          />
         </div>
 
         <Tabs defaultValue="ingredients" className="space-y-4">
