@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -19,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Link } from "react-router-dom";
-import { Plus, Eye, Clock, CheckCircle2, XCircle, CreditCard } from "lucide-react";
+import { Plus, Eye, Clock, CheckCircle2, XCircle, CreditCard, Search } from "lucide-react";
 
 type OrderStatus = "en_cours" | "validee" | "payee" | "annulee";
 
@@ -58,6 +59,7 @@ export default function Orders() {
   const [servers, setServers] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<OrderStatus | "all">("all");
+  const [search, setSearch] = useState("");
 
   const [detailOpen, setDetailOpen] = useState(false);
   const [detailOrder, setDetailOrder] = useState<OrderRow | null>(null);
@@ -112,7 +114,23 @@ export default function Orders() {
     load();
   };
 
-  const filtered = filter === "all" ? orders : orders.filter((o) => o.status === filter);
+  const q = search.trim().toLowerCase();
+  const filtered = orders.filter((o) => {
+    if (filter !== "all" && o.status !== filter) return false;
+    if (!q) return true;
+    const tableNum = o.table_id ? String(tables[o.table_id] ?? "") : "";
+    const serverName = o.server_id ? (servers[o.server_id] ?? "").toLowerCase() : "";
+    const notes = (o.notes ?? "").toLowerCase();
+    const total = String(o.total);
+    const idShort = o.id.slice(0, 8).toLowerCase();
+    return (
+      tableNum.includes(q) ||
+      serverName.includes(q) ||
+      notes.includes(q) ||
+      total.includes(q) ||
+      idShort.includes(q)
+    );
+  });
 
   return (
     <div className="min-h-full bg-gradient-subtle">
@@ -130,7 +148,16 @@ export default function Orders() {
       </header>
 
       <div className="max-w-7xl mx-auto px-8 py-8 space-y-6">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="relative flex-1 min-w-[220px] max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Rechercher (table, serveur, total, notes, #id)..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
           <span className="text-sm text-muted-foreground">Filtrer:</span>
           <Select value={filter} onValueChange={(v) => setFilter(v as OrderStatus | "all")}>
             <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
