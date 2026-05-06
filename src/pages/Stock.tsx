@@ -307,11 +307,11 @@ export default function Stock() {
               </div>
               {loading ? (
                 <p className="text-center text-muted-foreground py-8">Chargement...</p>
-              ) : ingredients.length === 0 ? (
+              ) : filteredIngredients.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun ingrédient.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {ingredients.map((i) => {
+                  {filteredIngredients.map((i) => {
                     const low = isLow(i.quantity, i.alert_threshold);
                     return (
                       <Card key={i.id} className={`p-4 ${low ? "border-destructive/40" : ""}`}>
@@ -359,11 +359,11 @@ export default function Stock() {
                   <Plus className="w-3.5 h-3.5" /> Nouvel équipement
                 </Button>
               </div>
-              {equipment.length === 0 ? (
+              {filteredEquipment.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun équipement.</p>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {equipment.map((eq) => {
+                  {filteredEquipment.map((eq) => {
                     const low = isLow(eq.quantity, eq.alert_threshold);
                     return (
                       <Card key={eq.id} className={`p-4 ${low ? "border-destructive/40" : ""}`}>
@@ -409,11 +409,11 @@ export default function Stock() {
                   <Plus className="w-3.5 h-3.5" /> Nouveau mouvement
                 </Button>
               </div>
-              {movements.length === 0 ? (
+              {filteredMovements.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Aucun mouvement.</p>
               ) : (
                 <div className="divide-y">
-                  {movements.map((m) => {
+                  {filteredMovements.map((m) => {
                     const item = m.ingredient_id
                       ? ingredients.find((x) => x.id === m.ingredient_id)
                       : equipment.find((x) => x.id === m.equipment_id);
