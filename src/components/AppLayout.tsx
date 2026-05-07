@@ -13,6 +13,7 @@ import {
   ClipboardList,
   Armchair,
   ChefHat,
+  UserCog,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
