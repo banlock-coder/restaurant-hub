@@ -160,6 +160,48 @@ export type Database = {
         }
         Relationships: []
       }
+      leave_requests: {
+        Row: {
+          created_at: string
+          end_date: string
+          id: string
+          leave_type: Database["public"]["Enums"]["leave_type"]
+          reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          start_date: string
+          status: Database["public"]["Enums"]["leave_status"]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          end_date: string
+          id?: string
+          leave_type?: Database["public"]["Enums"]["leave_type"]
+          reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          start_date: string
+          status?: Database["public"]["Enums"]["leave_status"]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          end_date?: string
+          id?: string
+          leave_type?: Database["public"]["Enums"]["leave_type"]
+          reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          start_date?: string
+          status?: Database["public"]["Enums"]["leave_status"]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           created_at: string
@@ -288,6 +330,39 @@ export type Database = {
           },
         ]
       }
+      payroll_entries: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          entry_date: string
+          entry_type: Database["public"]["Enums"]["payroll_entry_type"]
+          id: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          entry_date?: string
+          entry_type: Database["public"]["Enums"]["payroll_entry_type"]
+          id?: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          entry_date?: string
+          entry_type?: Database["public"]["Enums"]["payroll_entry_type"]
+          id?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category_id: string | null
@@ -333,19 +408,34 @@ export type Database = {
         Row: {
           created_at: string
           full_name: string | null
+          hire_date: string | null
+          hourly_rate: number
           id: string
+          is_active: boolean
+          phone: string | null
+          position: string | null
           updated_at: string
         }
         Insert: {
           created_at?: string
           full_name?: string | null
+          hire_date?: string | null
+          hourly_rate?: number
           id: string
+          is_active?: boolean
+          phone?: string | null
+          position?: string | null
           updated_at?: string
         }
         Update: {
           created_at?: string
           full_name?: string | null
+          hire_date?: string | null
+          hourly_rate?: number
           id?: string
+          is_active?: boolean
+          phone?: string | null
+          position?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -401,6 +491,45 @@ export type Database = {
         }
         Relationships: []
       }
+      shifts: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          end_time: string
+          id: string
+          note: string | null
+          role_label: string | null
+          shift_date: string
+          start_time: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          end_time: string
+          id?: string
+          note?: string | null
+          role_label?: string | null
+          shift_date: string
+          start_time: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          end_time?: string
+          id?: string
+          note?: string | null
+          role_label?: string | null
+          shift_date?: string
+          start_time?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       stock_movements: {
         Row: {
           created_at: string
@@ -452,6 +581,33 @@ export type Database = {
           },
         ]
       }
+      time_entries: {
+        Row: {
+          clock_in: string
+          clock_out: string | null
+          created_at: string
+          id: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          clock_in?: string
+          clock_out?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          clock_in?: string
+          clock_out?: string | null
+          created_at?: string
+          id?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -489,9 +645,12 @@ export type Database = {
     Enums: {
       app_role: "admin" | "serveur" | "caissier"
       cash_session_status: "ouverte" | "fermee"
+      leave_status: "en_attente" | "approuve" | "refuse"
+      leave_type: "conge" | "maladie" | "absence" | "autre"
       movement_type: "entree" | "sortie"
       order_status: "en_cours" | "validee" | "payee" | "annulee"
       payment_method: "especes" | "carte" | "mobile" | "autre"
+      payroll_entry_type: "prime" | "avance" | "deduction"
       stock_item_type: "ingredient" | "equipment"
       table_status: "libre" | "occupee" | "reservee"
     }
@@ -623,9 +782,12 @@ export const Constants = {
     Enums: {
       app_role: ["admin", "serveur", "caissier"],
       cash_session_status: ["ouverte", "fermee"],
+      leave_status: ["en_attente", "approuve", "refuse"],
+      leave_type: ["conge", "maladie", "absence", "autre"],
       movement_type: ["entree", "sortie"],
       order_status: ["en_cours", "validee", "payee", "annulee"],
       payment_method: ["especes", "carte", "mobile", "autre"],
+      payroll_entry_type: ["prime", "avance", "deduction"],
       stock_item_type: ["ingredient", "equipment"],
       table_status: ["libre", "occupee", "reservee"],
     },
