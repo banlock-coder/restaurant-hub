@@ -12,6 +12,7 @@ import {
   LogOut,
   ClipboardList,
   Armchair,
+  ChefHat,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +29,7 @@ const navItems: NavItem[] = [
   { to: "/sale", label: "Nouvelle vente", icon: ShoppingBag, roles: ["admin", "serveur"] },
   { to: "/products", label: "Produits", icon: UtensilsCrossed, roles: ["admin"] },
   { to: "/tables", label: "Tables", icon: Armchair, roles: ["admin"] },
+  { to: "/recipes", label: "Recettes", icon: ChefHat, roles: ["admin"] },
   { to: "/stock", label: "Stock", icon: Package, roles: ["admin"] },
   { to: "/cash", label: "Caisse", icon: Wallet, roles: ["admin", "caissier"] },
   { to: "/reports", label: "Rapports", icon: BarChart3, roles: ["admin", "caissier"] },
