@@ -105,6 +105,15 @@ const App = () => (
                 }
               />
               <Route
+                path="/hr"
+                element={
+                  <ProtectedRoute roles={["admin", "serveur", "caissier"]}>
+                    <HR />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route
                 path="/users"
                 element={
                   <ProtectedRoute roles={["admin"]}>
