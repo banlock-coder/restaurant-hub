@@ -18,6 +18,7 @@ import Recipes from "./pages/Recipes";
 import HR from "./pages/HR";
 import Orders from "./pages/Orders";
 import Reports from "./pages/Reports";
+import Analytics from "./pages/Analytics";
 import Placeholder from "./pages/Placeholder";
 import NotFound from "./pages/NotFound";
 
@@ -93,6 +94,14 @@ const App = () => (
                 element={
                   <ProtectedRoute roles={["admin", "caissier"]}>
                     <Cash />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/analytics"
+                element={
+                  <ProtectedRoute roles={["admin"]}>
+                    <Analytics />
                   </ProtectedRoute>
                 }
               />

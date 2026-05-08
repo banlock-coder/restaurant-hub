@@ -14,6 +14,7 @@ import {
   Armchair,
   ChefHat,
   UserCog,
+  Activity,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +35,7 @@ const navItems: NavItem[] = [
   { to: "/stock", label: "Stock", icon: Package, roles: ["admin"] },
   { to: "/cash", label: "Caisse", icon: Wallet, roles: ["admin", "caissier"] },
   { to: "/reports", label: "Rapports", icon: BarChart3, roles: ["admin", "caissier"] },
+  { to: "/analytics", label: "Analytique", icon: Activity, roles: ["admin"] },
   { to: "/hr", label: "RH & Opérations", icon: UserCog, roles: ["admin", "serveur", "caissier"] },
   { to: "/users", label: "Utilisateurs", icon: Users, roles: ["admin"] },
 ];
